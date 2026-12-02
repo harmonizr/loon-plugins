@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-25 20:38",
+  "last_updated": "2026-12-02 21:07",
   "plugins": [
     {
       "name": "1.1.1.1 with WARP",
@@ -234,7 +234,7 @@
       "name": "哔哩哔哩",
       "desc": "过滤哔哩哔哩广告",
       "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/BilibiliPink.png",
-      "date": "2026-11-18 19:00",
+      "date": "2026-12-02 00:00",
       "tags": [
         "去广告"
       ],
@@ -1048,26 +1048,16 @@
       "name": "芒果TV",
       "desc": "天生青春 [天生广告]",
       "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/MangoTV.png",
-      "date": "2026-11-02 21:00",
+      "date": "2026-12-02 21:00",
       "tags": [
         "去广告",
         "解锁会员"
       ],
       "authors": [
         {
-          "name": "RuCu6",
-          "url": "https://github.com/RuCu6",
-          "avatar": "https://github.com/RuCu6.png"
-        },
-        {
-          "name": "WeiGiegie",
-          "url": "https://github.com/WeiGiegie",
-          "avatar": "https://github.com/WeiGiegie.png"
-        },
-        {
-          "name": "可莉🅥",
-          "url": "https://github.com/luestr/ProxyResource/blob/main/README.md",
-          "avatar": "https://github.com/luestr.png"
+          "name": "Yu9191",
+          "url": "https://github.com/Yu9191",
+          "avatar": "https://github.com/Yu9191.png"
         }
       ],
       "url": "https://loon.103516.xyz/Plugin/MangoTV.lpx",
@@ -1618,7 +1608,7 @@
       "name": "腾讯视频",
       "desc": "不负好时光 [不负好广告]",
       "icon": "https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TencentVideo.png",
-      "date": "2026-11-03 22:00",
+      "date": "2026-12-02 18:00",
       "tags": [
         "去广告"
       ],
@@ -1627,6 +1617,11 @@
           "name": "ZenmoFeiShi",
           "url": "https://github.com/ZenmoFeiShi",
           "avatar": "https://github.com/ZenmoFeiShi.png"
+        },
+        {
+          "name": "Hey-sayiwanna",
+          "url": "https://github.com/Hey-sayiwanna",
+          "avatar": "https://github.com/Hey-sayiwanna.png"
         }
       ],
       "url": "https://loon.103516.xyz/Plugin/TencentVideo.lpx",
