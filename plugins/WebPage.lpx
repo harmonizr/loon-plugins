@@ -45,11 +45,11 @@ DOMAIN, yhg007.com, PROXY
 request if ${url} ~= /^https:\/\/asserts\.avple\.tv\/file\/avple-images\/ad\.js/i then reject(404)
 
 # E-Hentai (https://e-hentai.org) //e-hentai.org, exhentai.org
-request if ${url} ~= /^https:\/\/exhentai\.org/i then redirect(307, "https://e-hentai.org")
+request if ${url} ~= /^https:\/\/exhentai\.org((?:[\/?#].*)?)$/i as urlMatch then redirect(307, "https://e-hentai.org${urlMatch.1}")
 
 # PornHub (https://cn.pornhub.com/) //*.pornhub.com
 request if ${url} ~= /^(https:\/\/cn\.pornhub\.com\/view_video\.php\?viewkey=[^&]+)&.*$/i as urlMatch then redirect(302, "${urlMatch.1}")
-request if ${url} ~= /^https:\/\/www\.pornhub\.com\//i then redirect(302, "https://cn.pornhub.com/")
+request if ${url} ~= /^https:\/\/www\.pornhub\.com((?:[\/?#].*)?)$/i as urlMatch then redirect(302, "https://cn.pornhub.com${urlMatch.1}")
 request if ${url} ~= /^https:\/\/cn\.pornhub\.com\/(?:interstitial|_xa\/ads)/i then reject_dict(200)
 
 [Script]

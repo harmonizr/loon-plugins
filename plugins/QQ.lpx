@@ -13,15 +13,9 @@
 # 2026-10-02 13:57:49
 # https://kelee.one/Tool/Loon/Lpx/QQ_Redirect.lpx
 
-[Rewrite]
-request if ${url} ~= /(^https:\/\/c\.pc\.qq\.com\/middlem\.html\?pfurl=)(http.*)(&pfuin=.*)/i as urlMatch then redirect(307, "${urlMatch.2}")
-request if ${url} ~= /(^https:\/\/c\.pc\.qq\.com\/middlect\.html\?pfuin=.*&pfurl=)(http.*)(&gjsublevel=.*)/i as urlMatch then redirect(307, "${urlMatch.2}")
-request if ${url} ~= /(^https:\/\/c\.pc\.qq\.com\/middlect\.html\?iscontinue=.*pfurl=)(http.*)(&pfuin=.*)/i as urlMatch then redirect(307, "${urlMatch.2}")
-request if ${url} ~= /(^https:\/\/pingtas\.qq\.com\/webview\/pingd\?dm=c\.pc\.qq\.com&pvi=\d+&si=s\d+&url=\/middlem\.html\?pfurl%3d)(http.*)(%26pfuin%3d.*%26pfuin%3d.*)/i as urlMatch then redirect(307, "${urlMatch.2}")
-request if ${url} ~= /(^https:\/\/cgi\.connect\.qq\.com\/qqconnectopen\/get_urlinfoForQQV2\?url=)(http.*)/i as urlMatch then redirect(307, "${urlMatch.2}")
-request if ${url} ~= /(^https:\/\/c\.pc\.qq\.com\/index\.html\?pfurl=)(http.*)(&pfuin=.*)/i as urlMatch then redirect(307, "${urlMatch.2}")
-request if ${url} ~= /(^https:\/\/c\.pc\.qq\.com\/ios\.html\?url=)(http.*)(&level=.*)/i as urlMatch then redirect(307, "${urlMatch.2}")
-request if ${url} ~= /(^https:\/\/pingtas\.qq\.com\/webview\/pingd\?dm=c\.pc\.qq\.com&pvi=\d+&si=s\d+&url=\/ios\.html\?url%3d)(http.*)(%26level.*%26level.*)/i as urlMatch then redirect(307, "${urlMatch.2}")
+
+[Script]
+request if ${url} ~= /^https:\/\/(?:c\.pc\.qq\.com\/(?:middlem|middlect|index|ios)\.html|pingtas\.qq\.com\/webview\/pingd|cgi\.connect\.qq\.com\/qqconnectopen\/get_urlinfoForQQV2)\?/i then script("https://raw.githubusercontent.com/harmonizr/loon-plugins/main/scripts/link-target.js") with tag="[QQ]链接跳转", requires_body=false
 
 [MitM]
 hostname = pingtas.qq.com, c.pc.qq.com, cgi.connect.qq.com
