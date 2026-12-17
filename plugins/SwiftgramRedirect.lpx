@@ -1,26 +1,30 @@
 #!name = Swiftgram Redirect
-#!desc = 将 Telegram 链接重定向到 Swiftgram。
+#!desc = 指定 Telegram 客户端，默认 Swiftgram。请勿与 Telegram 跳转插件同时启用。
+#!loon_version = 3.5.2(1005)
+
+[Argument]
+clientScheme = select, "sg", "tg", "na", "turrit", "ime", "ng", "lingo", tag = 目标客户端（sg Swiftgram / tg Telegram / na Nagram / turrit Turrit / ime iMe / ng Nicegram / lingo Lingogram）
 
 [Rule]
 DOMAIN-SUFFIX, swiftgram.app, PROXY
 
 [Rewrite]
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?:\+|joinchat\/)([A-Za-z0-9_-]+)\/?(?:\?[^#\s]*)?$/i as urlMatch then redirect(307, "sg://join?invite=${urlMatch.1}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/c\/([0-9]+)\/([0-9]+)\/([0-9]+)\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "sg://privatepost?channel=${urlMatch.1}&post=${urlMatch.3}&thread=${urlMatch.2}&${urlMatch.4}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/c\/([0-9]+)\/([0-9]+)\/([0-9]+)\/?$/i as urlMatch then redirect(307, "sg://privatepost?channel=${urlMatch.1}&post=${urlMatch.3}&thread=${urlMatch.2}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/c\/([0-9]+)\/([0-9]+)\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "sg://privatepost?channel=${urlMatch.1}&post=${urlMatch.2}&${urlMatch.3}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/c\/([0-9]+)\/([0-9]+)\/?$/i as urlMatch then redirect(307, "sg://privatepost?channel=${urlMatch.1}&post=${urlMatch.2}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/addstickers\/([A-Za-z0-9_]+)\/?(?:\?[^#\s]*)?$/i as urlMatch then redirect(307, "sg://addstickers?set=${urlMatch.1}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/addemoji\/([A-Za-z0-9_]+)\/?(?:\?[^#\s]*)?$/i as urlMatch then redirect(307, "sg://addemoji?set=${urlMatch.1}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/addtheme\/([A-Za-z0-9_-]+)\/?(?:\?[^#\s]*)?$/i as urlMatch then redirect(307, "sg://addtheme?slug=${urlMatch.1}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/proxy\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "sg://proxy?${urlMatch.1}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/socks\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "sg://socks?${urlMatch.1}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)\/)([A-Za-z0-9_]+)\/([0-9]+)\/([0-9]+)\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "sg://resolve?domain=${urlMatch.1}&post=${urlMatch.3}&thread=${urlMatch.2}&${urlMatch.4}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)\/)([A-Za-z0-9_]+)\/([0-9]+)\/([0-9]+)\/?$/i as urlMatch then redirect(307, "sg://resolve?domain=${urlMatch.1}&post=${urlMatch.3}&thread=${urlMatch.2}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)\/)([A-Za-z0-9_]+)\/([0-9]+)\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "sg://resolve?domain=${urlMatch.1}&post=${urlMatch.2}&${urlMatch.3}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)\/)([A-Za-z0-9_]+)\/([0-9]+)\/?$/i as urlMatch then redirect(307, "sg://resolve?domain=${urlMatch.1}&post=${urlMatch.2}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)(?:\/|\?|$))([A-Za-z0-9_]+)\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "sg://resolve?domain=${urlMatch.1}&${urlMatch.2}")
-request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)(?:\/|$))([A-Za-z0-9_]+)\/?$/i as urlMatch then redirect(307, "sg://resolve?domain=${urlMatch.1}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?:\+|joinchat\/)([A-Za-z0-9_-]+)\/?(?:\?[^#\s]*)?$/i as urlMatch then redirect(307, "${clientScheme}://join?invite=${urlMatch.1}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/c\/([0-9]+)\/([0-9]+)\/([0-9]+)\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "${clientScheme}://privatepost?channel=${urlMatch.1}&post=${urlMatch.3}&thread=${urlMatch.2}&${urlMatch.4}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/c\/([0-9]+)\/([0-9]+)\/([0-9]+)\/?$/i as urlMatch then redirect(307, "${clientScheme}://privatepost?channel=${urlMatch.1}&post=${urlMatch.3}&thread=${urlMatch.2}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/c\/([0-9]+)\/([0-9]+)\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "${clientScheme}://privatepost?channel=${urlMatch.1}&post=${urlMatch.2}&${urlMatch.3}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/c\/([0-9]+)\/([0-9]+)\/?$/i as urlMatch then redirect(307, "${clientScheme}://privatepost?channel=${urlMatch.1}&post=${urlMatch.2}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/addstickers\/([A-Za-z0-9_]+)\/?(?:\?[^#\s]*)?$/i as urlMatch then redirect(307, "${clientScheme}://addstickers?set=${urlMatch.1}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/addemoji\/([A-Za-z0-9_]+)\/?(?:\?[^#\s]*)?$/i as urlMatch then redirect(307, "${clientScheme}://addemoji?set=${urlMatch.1}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/addtheme\/([A-Za-z0-9_-]+)\/?(?:\?[^#\s]*)?$/i as urlMatch then redirect(307, "${clientScheme}://addtheme?slug=${urlMatch.1}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/proxy\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "${clientScheme}://proxy?${urlMatch.1}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/socks\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "${clientScheme}://socks?${urlMatch.1}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)\/)([A-Za-z0-9_]+)\/([0-9]+)\/([0-9]+)\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "${clientScheme}://resolve?domain=${urlMatch.1}&post=${urlMatch.3}&thread=${urlMatch.2}&${urlMatch.4}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)\/)([A-Za-z0-9_]+)\/([0-9]+)\/([0-9]+)\/?$/i as urlMatch then redirect(307, "${clientScheme}://resolve?domain=${urlMatch.1}&post=${urlMatch.3}&thread=${urlMatch.2}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)\/)([A-Za-z0-9_]+)\/([0-9]+)\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "${clientScheme}://resolve?domain=${urlMatch.1}&post=${urlMatch.2}&${urlMatch.3}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)\/)([A-Za-z0-9_]+)\/([0-9]+)\/?$/i as urlMatch then redirect(307, "${clientScheme}://resolve?domain=${urlMatch.1}&post=${urlMatch.2}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)(?:\/|\?|$))([A-Za-z0-9_]+)\/?\?([^#\s]+)$/i as urlMatch then redirect(307, "${clientScheme}://resolve?domain=${urlMatch.1}&${urlMatch.2}")
+request if ${url} ~= /^https?:\/\/(?:t\.me|telegram\.(?:me|dog))\/(?!(?:s|c|joinchat|addstickers|addemoji|addtheme|proxy|socks|share|iv|login|js|css|img|favicon)(?:\/|$))([A-Za-z0-9_]+)\/?$/i as urlMatch then redirect(307, "${clientScheme}://resolve?domain=${urlMatch.1}")
 
 [MitM]
 hostname = t.me, telegram.me, telegram.dog
