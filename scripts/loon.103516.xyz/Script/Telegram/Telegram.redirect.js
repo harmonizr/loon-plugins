@@ -9,24 +9,21 @@ const schemes = {
 };
 
 function getClient(argument) {
-    if (typeof argument !== "string") {
-        return argument && argument.tgapp;
-    }
-
+    if (Array.isArray(argument)) return getClient(argument[0]);
+    if (typeof argument !== "string") return argument && argument.tgapp;
     const value = argument.trim();
-    if (value.startsWith("{")) {
+    if (/^[{\["]/.test(value)) {
         try {
             return getClient(JSON.parse(value));
         } catch {
-            return undefined;
+            // Some argument serializers send a bare single-element list.
+            const list = /^\[\s*(\w+)\s*\]$/.exec(value);
+            return list && list[1];
         }
     }
-
     const pair = /(?:^|&)tgapp=([^&]*)/.exec(value);
-    if (!pair) return value;
-
     try {
-        return decodeURIComponent(pair[1]).trim();
+        return decodeURIComponent(pair ? pair[1] : value).trim();
     } catch {
         return undefined;
     }
@@ -66,8 +63,9 @@ function redirectTarget(url) {
 }
 
 const client = getClient(typeof $argument === "undefined" ? undefined : $argument);
-const scheme = typeof client === "string" && Object.prototype.hasOwnProperty.call(schemes, client)
-    ? schemes[client]
-    : schemes.Telegram;
+const selected = typeof client === "string" && client.trim().toLowerCase();
+const key = Object.keys(schemes).find(name => name.toLowerCase() === selected || schemes[name] === selected);
+// Never silently open the wrong client for an unrecognised selection.
+const scheme = key ? schemes[key] : (typeof $argument === "undefined" ? schemes.Telegram : null);
 const target = redirectTarget($request.url);
-$done(target ? { response: { status: 307, headers: { Location: scheme + "://" + target } } } : {});
+$done(scheme && target ? { response: { status: 307, headers: { Location: scheme + "://" + target } } } : {});
