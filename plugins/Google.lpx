@@ -12,9 +12,9 @@
 
 [Rewrite]
 # request if ${url} ~= /^https?:\/\/(www\.)?(?:g|google)\.(cn|com\.hk)/i then redirect(307, "https://www.google.com")
-request if ${url} ~= /^https?:\/\/(www\.)?(?:g|google)\.cn/i then redirect(307, "https://www.google.com")
-request if ${url} ~= /^https?:\/\/(?:ditu|maps).google\.cn/i then redirect(307, "https://maps.google.com")
-request if ${url} ~= /^https?:\/\/translate\.google\.cn/i then redirect(307, "https://translate.google.com")
+request if ${url} ~= /^https?:\/\/(?:www\.)?(?:g|google)\.cn((?:[\/?#].*)?)$/i as urlMatch then redirect(307, "https://www.google.com${urlMatch.1}")
+request if ${url} ~= /^https?:\/\/(?:ditu|maps)\.google\.cn((?:[\/?#].*)?)$/i as urlMatch then redirect(307, "https://maps.google.com${urlMatch.1}")
+request if ${url} ~= /^https?:\/\/translate\.google\.cn((?:[\/?#].*)?)$/i as urlMatch then redirect(307, "https://translate.google.com${urlMatch.1}")
 
 [MitM]
-hostname = *.google.cn, *.g.cn
+hostname = google.cn, g.cn, www.google.cn, www.g.cn, maps.google.cn, ditu.google.cn, translate.google.cn

@@ -233,14 +233,14 @@ request if ${url} ~= /^https?:\/\/res\.pizzahut\.com\.cn\/CRM\/phad\/member\/app
 request if ${url} ~= /^https?:\/\/res\.pizzahut\.com\.cn\/CRM\/phad\/apphome\/apphome/i then reject(404)
 
 # 哔哩哔哩漫画 - manga.bilibili.com, i*.hdslb.com
-request if ${url} ~= /^https?:\/\/i\d\.hdslb\.com\/bfs\/fawkes -/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/i\d\.hdslb\.com\/bfs\/manga-static\/\w+\.(?>jpg|png)$ -/i then reject(200)
-request if ${url} ~= /^https?:\/\/i\d\.hdslb\.com\/bfs\/manga-static\/\w+\.(?>jpg|png)@1200w_1500h_1e_1c -/i then reject(200)
-request if ${url} ~= /^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(?>Recommend|MoreRecommend|Flash|ListFlash|GetBubbles|GetActivityTab|GetCommonBanner|GetComicConfigPicList|SearchBanner|AppInit) -/i then reject(200)
-request if ${url} ~= /^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Shop\/GetShopItems -/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.SeasonV\d\/GetSeasonInfo -/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.Read\/ActInfo -/i then reject(200)
-request if ${url} ~= /^https?:\/\/manga\.bilibili\.com\/twirp\/novel\.v\d\.Novel\/MoreRecommend -/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/i\d\.hdslb\.com\/bfs\/fawkes/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/i\d\.hdslb\.com\/bfs\/manga-static\/\w+\.(?>jpg|png)$/i then reject(200)
+request if ${url} ~= /^https?:\/\/i\d\.hdslb\.com\/bfs\/manga-static\/\w+\.(?>jpg|png)@1200w_1500h_1e_1c/i then reject(200)
+request if ${url} ~= /^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(?>Recommend|MoreRecommend|Flash|ListFlash|GetBubbles|GetActivityTab|GetCommonBanner|GetComicConfigPicList|SearchBanner|AppInit)/i then reject(200)
+request if ${url} ~= /^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Shop\/GetShopItems/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.SeasonV\d\/GetSeasonInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.Read\/ActInfo/i then reject(200)
+request if ${url} ~= /^https?:\/\/manga\.bilibili\.com\/twirp\/novel\.v\d\.Novel\/MoreRecommend/i then reject_dict(200)
 
 # 菠萝包轻小说 - api.sfacg.com
 request if ${url} ~= /^https?:\/\/api\.sfacg\.com\/ioscfg/i then reject(404)
@@ -1750,7 +1750,7 @@ response if ${url} ~= /^http:\/\/.+\.gamersky.com\/.+\/lists\/getListElements/i 
 
 # 游戏时光 - app02.vgtime.com
 request if ${url} ~= /^https?:\/\/app02\.vgtime\.com:8080\/vgtime-app\/api\/v2\/init\/ad\.json$/i then reject_dict(200)
-request if ${url} ~= /^(http:\/\/www\.vgtime\.com\/app\/topic\/\d+\.jhtml\?.*?&close_ad=)false(&page=\d&sign=\w+&timestamp=\d+&font_size=\d$)/i as urlMatch then redirect(307, "${urlMatch.1}true${urlMatch.2}")
+request if ${url} ~= /^(https?:\/\/www\.vgtime\.com\/app\/topic\/\d+\.jhtml\?(?:[^&]*&)*?close_ad=)false((?:&.*)?)$/i as urlMatch then redirect(307, "${urlMatch.1}true${urlMatch.2}")
 
 # 友邦 - e-static.aia.com.cn
 request if ${url} ~= /^https?:\/\/e-static\.aia\.com\.cn\/kyh\/resourcefolder\/ads/i then reject_dict(200)
